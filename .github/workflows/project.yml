@@ -1,0 +1,50 @@
+name: Project CI
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      month:
+        description: Month (YYYY-MM)
+        default: '2026-11'
+        type: string
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Install Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - name: Generate the expense report
+        env:
+          REPORT_MONTH: ${{ inputs.month || '2026-11' }}
+        run: |
+          python budget_report.py --expenses data/expenses.csv --limits data/limits.csv \
+            --month "$REPORT_MONTH" --output dist/report.html --summary dist/summary.md
+          cat dist/summary.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Upload the generated report
+        uses: actions/upload-artifact@v7
+        id: upload
+        with:
+          name: budget-report
+          path: |
+            dist/report.html
+            dist/summary.md
+          if-no-files-found: error
+          retention-days: 90
+      - name: Link to the downloadable report
+        env:
+          ARTIFACT_URL: ${{ steps.upload.outputs.artifact-url }}
+        run: printf '\n[Скачать HTML-отчёт и сводку](%s)\n' "$ARTIFACT_URL" >> "$GITHUB_STEP_SUMMARY"
