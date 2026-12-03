@@ -1,12 +1,14 @@
 # Проверка проекта «Бюджет за месяц»
 
-| Что проверить | Конфигурация | Успешный запуск |
+| Что проверить | Workflow | Успешный запуск или файл |
 | --- | --- | --- |
-| Quality CI | [quality.yml](.github/workflows/quality.yml) | Ссылка появится после запуска на GitHub. |
-| Project CI | [project.yml](.github/workflows/project.yml) | Ссылка появится после запуска на GitHub. |
-| Результат Project CI | Артефакт `budget-report` и краткая сводка на странице запуска | Прямая ссылка на артефакт появится после запуска на GitHub. |
+| Quality CI | [Запуски Quality CI](https://github.com/Grisha511/budget-report/actions/workflows/quality.yml) · [конфигурация](.github/workflows/quality.yml) | [Журнал успешного запуска](https://github.com/Grisha511/budget-report/actions/runs/47203574499) |
+| Project CI | [Запуски Project CI](https://github.com/Grisha511/budget-report/actions/workflows/project.yml) · [конфигурация](.github/workflows/project.yml) | [Успешный запуск и сводка](https://github.com/Grisha511/budget-report/actions/runs/47203574540) |
+| Результат Project CI | Артефакт `budget-report` | [Скачать отчёт и сводку](https://github.com/Grisha511/budget-report/actions/runs/47203574540/artifacts/15771314480) |
 
-Для проверки результата откройте страницу успешного запуска Project CI и скачайте артефакт `budget-report` из раздела **Artifacts**. Внутри находятся `report.html` и `summary.md`. Для скачивания нужен вход в GitHub и доступ к репозиторию. Срок хранения артефакта задан в workflow и составляет 90 дней, если настройки репозитория разрешают такой срок.
+Оба запуска относятся к коммиту `9723f16`, содержащему программу, данные, тесты и оба workflow. Следующий коммит добавляет ссылки в этот файл.
+
+В артефакте находятся `report.html` и `summary.md`. Для скачивания нужен вход в GitHub и доступ к репозиторию. Срок хранения артефакта задан в workflow и составляет 90 дней, если настройки репозитория разрешают такой срок.
 
 Контрольные значения за 2026-11: **9 операций**, **9 585,00 ₽** расходов, **1 категория с перерасходом**. Перерасход по категории «Кафе» составляет **290,00 ₽**.
 
